@@ -1,93 +1,93 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Design.pro Portal{% endblock %}</title>
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+<!--<!DOCTYPE html>-->
+<!--<html lang="ru">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <title>{% block title %}Design.pro Portal{% endblock %}</title>-->
+<!--    {% load static %}-->
+<!--    <link rel="stylesheet" href="{% static 'css/style.css' %}">-->
 
-</head>
-<body>
-<header class='wrapper'>
-    <nav>
-        <div>
-            <a href="{% url 'home' %}">Главная</a>
-            {% if user.is_authenticated %}
-            {% if user.is_staff %}
-            <a href="{% url 'admin_dashboard' %}">Админ-панель</a>
-            <a href="{% url 'manage_categories' %}">Управление категориями</a>
-            {% else %}
-            <a href="{% url 'user_dashboard' %}">Личный кабинет</a>
-            <a href="{% url 'create_request' %}">Создать заявку</a>
-            {% endif %}
-        </div>
-        <div class="link-register">
-            <div class="logout-wrapper">
-                <form method="post" action="{% url 'logout' %}">
-                    {% csrf_token %}
-                    <button type="submit" class="logoutBase">
-                        Выход ({{ user.username }})
-                    </button>
-                </form>
-            </div>
-            {% else %}
-            <a href="{% url 'login' %}">Вход</a>
-            <a href="{% url 'register' %}">Регистрация</a>
-            {% endif %}
-        </div>
-    </nav>
-</header>
-<main class='wrapper'>
-    <!-- Отображение сообщений Django -->
-    {% if messages %}
-    <div class="messages">
-        {% for message in messages %}
-        <div class="alert alert-{{ message.tags }}">
-            {{ message }}
-        </div>
-        {% endfor %}
-    </div>
-    {% endif %}
-    {% block content %}
-    {% endblock %}
-</main>
-<footer class="wrapper">
-    <div class="footer-container">
-        <div class="footer-section">
-            <h3>Design.pro</h3>
-            <p>Создаём интерьеры мечты — с заботой о деталях и вашем комфорте.</p>
-        </div>
+<!--</head>-->
+<!--<body>-->
+<!--<header class='wrapper'>-->
+<!--    <nav>-->
+<!--        <div>-->
+<!--            <a href="{% url 'home' %}">Главная</a>-->
+<!--            {% if user.is_authenticated %}-->
+<!--            {% if user.is_staff %}-->
+<!--            <a href="{% url 'admin_dashboard' %}">Админ-панель</a>-->
+<!--            <a href="{% url 'manage_categories' %}">Управление категориями</a>-->
+<!--            {% else %}-->
+<!--            <a href="{% url 'user_dashboard' %}">Личный кабинет</a>-->
+<!--            <a href="{% url 'create_request' %}">Создать заявку</a>-->
+<!--            {% endif %}-->
+<!--        </div>-->
+<!--        <div class="link-register">-->
+<!--            <div class="logout-wrapper">-->
+<!--                <form method="post" action="{% url 'logout' %}">-->
+<!--                    {% csrf_token %}-->
+<!--                    <button type="submit" class="logoutBase">-->
+<!--                        Выход ({{ user.username }})-->
+<!--                    </button>-->
+<!--                </form>-->
+<!--            </div>-->
+<!--            {% else %}-->
+<!--            <a href="{% url 'login' %}">Вход</a>-->
+<!--            <a href="{% url 'register' %}">Регистрация</a>-->
+<!--            {% endif %}-->
+<!--        </div>-->
+<!--    </nav>-->
+<!--</header>-->
+<!--<main class='wrapper'>-->
+<!--    &lt;!&ndash; Отображение сообщений Django &ndash;&gt;-->
+<!--    {% if messages %}-->
+<!--    <div class="messages">-->
+<!--        {% for message in messages %}-->
+<!--        <div class="alert alert-{{ message.tags }}">-->
+<!--            {{ message }}-->
+<!--        </div>-->
+<!--        {% endfor %}-->
+<!--    </div>-->
+<!--    {% endif %}-->
+<!--    {% block content %}-->
+<!--    {% endblock %}-->
+<!--</main>-->
+<!--<footer class="wrapper">-->
+<!--    <div class="footer-container">-->
+<!--        <div class="footer-section">-->
+<!--            <h3>Design.pro</h3>-->
+<!--            <p>Создаём интерьеры мечты — с заботой о деталях и вашем комфорте.</p>-->
+<!--        </div>-->
 
-        <div class="footer-section">
-            <h4>Контакты</h4>
-            <p>Email: info@designpro.example</p>
-            <p>Телефон: +7 (XXX) XXX-XX-XX</p>
-            <p>Адрес: г. Город, ул. Улица, д. 123</p>
-        </div>
+<!--        <div class="footer-section">-->
+<!--            <h4>Контакты</h4>-->
+<!--            <p>Email: info@designpro.example</p>-->
+<!--            <p>Телефон: +7 (XXX) XXX-XX-XX</p>-->
+<!--            <p>Адрес: г. Город, ул. Улица, д. 123</p>-->
+<!--        </div>-->
 
-        <div class="footer-section">
-            <h4>Быстрые ссылки</h4>
-            <ul>
-                <li><a href="{% url 'home' %}">Главная</a></li>
-                <li><a href="{% url 'user_dashboard' %}">Личный кабинет</a></li>
-                <li><a href="{% url 'create_request' %}">Создать заявку</a></li>
-                <li><a href="#">Портфолио</a></li>
-                <li><a href="#">О нас</a></li>
-            </ul>
-        </div>
+<!--        <div class="footer-section">-->
+<!--            <h4>Быстрые ссылки</h4>-->
+<!--            <ul>-->
+<!--                <li><a href="{% url 'home' %}">Главная</a></li>-->
+<!--                <li><a href="{% url 'user_dashboard' %}">Личный кабинет</a></li>-->
+<!--                <li><a href="{% url 'create_request' %}">Создать заявку</a></li>-->
+<!--                <li><a href="#">Портфолио</a></li>-->
+<!--                <li><a href="#">О нас</a></li>-->
+<!--            </ul>-->
+<!--        </div>-->
 
-        <div class="footer-section">
-            <h4>Следите за нами</h4>
-            <div class="social-links">
-                <a href="#" target="_blank">МАХ</a> |
-                <a href="#" target="_blank">VK</a> |
-                <a href="#" target="_blank">Госуслуги</a>
-            </div>
-        </div>
-    </div>
-    <p class="footer-end">{% now "Y" %} Design.pro. Все права защищены.</p>
+<!--        <div class="footer-section">-->
+<!--            <h4>Следите за нами</h4>-->
+<!--            <div class="social-links">-->
+<!--                <a href="#" target="_blank">МАХ</a> |-->
+<!--                <a href="#" target="_blank">VK</a> |-->
+<!--                <a href="#" target="_blank">Госуслуги</a>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    <p class="footer-end">{% now "Y" %} Design.pro. Все права защищены.</p>-->
 
-</footer>
-</body>
-</html>
+<!--</footer>-->
+<!--</body>-->
+<!--</html>-->
