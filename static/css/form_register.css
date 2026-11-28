@@ -1,0 +1,134 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f5f5f0;
+    color: #333;
+    font-family: Arial, sans-serif;
+}
+
+.form-register {
+    width: 100%;
+    max-width: 500px;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.form-register::before {
+    content: "Design.pro";
+    text-align: center;
+    color: #344c3e;
+    font: bold 26px Georgia, serif;
+}
+
+.form-register h2 {
+    margin: 0;
+    text-align: center;
+    font: bold 27px Georgia, serif;
+}
+
+.form-register form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-register form p {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-register label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#id_username,
+#id_email,
+#id_password1,
+#id_password2,
+#id_full_name {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: #fff;
+    color: #333;
+    font: inherit;
+}
+
+#id_username:focus,
+#id_email:focus,
+#id_password1:focus,
+#id_password2:focus,
+#id_full_name:focus {
+    outline: 2px solid #b7c8b9;
+    border-color: #526b5c;
+}
+
+.form-register button {
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 5px;
+    background: #526b5c;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-register button:hover {
+    background: #344c3e;
+}
+
+.form-register span,
+.form-register ul > li {
+    color: #777;
+    font-size: 12px;
+}
+
+.form-register ul {
+    padding-left: 18px;
+}
+
+.form-register .errorlist {
+    margin: 4px 0;
+    padding: 10px;
+    border-radius: 5px;
+    background: #fff0ee;
+    color: #a63e37;
+    list-style: none;
+}
+
+.form-register > p {
+    margin: 0;
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+}
+
+.form-register a {
+    color: #344c3e;
+    font-weight: bold;
+}
+
+@media (max-width: 520px) {
+    .form-register {
+        padding: 25px 20px;
+    }
+}

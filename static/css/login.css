@@ -1,0 +1,111 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f5f5f0;
+    color: #333;
+    font-family: Arial, sans-serif;
+}
+
+.form-login {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.form-login::before {
+    content: "Design.pro";
+    text-align: center;
+    color: #344c3e;
+    font: bold 26px Georgia, serif;
+}
+
+.form-login h2 {
+    margin: 0;
+    text-align: center;
+    font: bold 28px Georgia, serif;
+}
+
+.form-login form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-login form p {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-login label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-login input {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font: inherit;
+}
+
+.form-login input:focus {
+    outline: 2px solid #b7c8b9;
+    border-color: #526b5c;
+}
+
+.form-login button {
+    min-height: 44px;
+    border: 0;
+    border-radius: 5px;
+    background: #526b5c;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-login button:hover {
+    background: #344c3e;
+}
+
+.form-login > p {
+    margin: 0;
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+}
+
+.form-login a {
+    color: #344c3e;
+    font-weight: bold;
+}
+
+.form-login [style*="color: red"] {
+    padding: 10px;
+    border-radius: 5px;
+    background: #fff0ee;
+    color: #a63e37 !important;
+}
+
+@media (max-width: 480px) {
+    .form-login {
+        padding: 25px 20px;
+    }
+}

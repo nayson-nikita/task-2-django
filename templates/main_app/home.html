@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Главная — Design.pro | Студия дизайна интерьеров{% endblock %}
+{% load static %}
+{% block content %}
+<section class="about">
+    <img src="{% get_media_prefix %}logotype.png" alt="Логотип Design.pro" class="site-logo">
+
+    <h2>О студии</h2>
+    <p>
+        «Design.pro» — студия проектирования и оформления современных жилых интерьеров.
+    </p>
+    <br>
+    <p>
+        Мы превращаем ваши идеи в продуманное и уютное пространство для жизни. Создаем эстетичные проекты с точным соблюдением сроков и бюджета — без лишних компромиссов.
+    </p>
+</section>
+<section class="service">
+    <h2>Наши услуги</h2>
+    <ul>
+        <div>
+            <li>Создание 2D-планировок и фотореалистичной 3D-визуализации</li>
+            <li>Комплектация объекта: подбор мебели, освещения и отделочных материалов</li>
+        </div>
+        <div>
+            <li>Авторский надзор на всех этапах ремонта</li>
+            <li>Экспертные консультации по эргономике и зонированию</li>
+        </div>
+    </ul>
+</section>
+<div>
+    <h1>Добро пожаловать в Design.pro!</h1>
+    <p>Оставьте заявку на разработку индивидуального дизайн-проекта или вдохновитесь примерами наших реализованных работ.</p>
+</div>
+<h2>Реализованные проекты:</h2>
+{% if completed_requests %}
+<div class="completed-requests">
+    {% for req in completed_requests %}
+    <div class="one-card">
+        <div class="request-item-image">
+            {% if req.design_image %}
+            <img src="{{ req.design_image.url }}" style="max-width: 100%; height: auto;">
+            {% else %}
+            <p>Изображение проекта скоро появится.</p>
+            {% endif %}
+        </div>
+        <div class="request-item">
+            <div class="request-item-text">
+                <h3>{{ req.title }}</h3>
+                <p>Категория: {{ req.category.name }}</p>
+                <p>Дата завершения: {{ req.created_at|date:"d.m.Y H:i" }}</p>
+                <p>О проекте: {{ req.description }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>Портфолио готовых работ скоро пополнится новыми проектами.</p>
+{% endif %}
+
+<h2>Проектов в работе прямо сейчас: {{ in_progress_count }}</h2>
+
+{% if user.is_authenticated %}
+{% if user.is_staff %}
+<div class="link">
+    <p><a href="{% url 'admin_dashboard' %}">Открыть панель администратора</a></p>
+    <p><a href="{% url 'manage_categories' %}">Настроить категории проектов</a></p>
+</div>
+{% else %}
+<div class="link">
+    <p><a href="{% url 'user_dashboard' %}">Перейти в личный кабинет</a></p>
+    <p><a href="{% url 'create_request' %}">Оформить заявку на дизайн</a></p>
+</div>
+{% endif %}
+{% else %}
+<div class="link">
+    <p><a href="{% url 'login' %}">Войдите в аккаунт</a>, чтобы оформить заявку или отследить статус текущего заказа.</p>
+    <p><a href="{% url 'register' %}">Зарегистрируйтесь</a>, если вы у нас впервые.</p>
+</div>
+{% endif %}
+{% endblock %}
